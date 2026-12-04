@@ -11,7 +11,7 @@ PACKAGE_NAME="enigma2-plugin-skins-aglare"
 SKIN_DIR="/usr/share/enigma2/Aglare"
 PLUGIN_DIR="/usr/lib/enigma2/python/Plugins/Extensions/Aglare"
 UPDATE_JSON_URL="https://raw.githubusercontent.com/popking159/aglare/main/update.json"
-DEFAULT_IPK_URL="https://raw.githubusercontent.com/popking159/aglare/main/enigma2-plugin-skins-aglare_9.0_all.ipk"
+DEFAULT_IPK_URL="https://raw.githubusercontent.com/popking159/aglare/main/enigma2-plugin-skins-aglare_9.0.1_all.ipk"
 
 TMP_DIR="/var/volatile/tmp"
 [ -d "$TMP_DIR" ] || TMP_DIR="/tmp"
@@ -52,7 +52,7 @@ else
 fi
 
 # 2. Fetch update.json to resolve version & dynamic IPK URL (fallback to DEFAULT_IPK_URL)
-REMOTE_VERSION="9.0"
+REMOTE_VERSION="9.0.1"
 IPK_URL="$DEFAULT_IPK_URL"
 rm -f "$TMP_JSON"
 if [ "$DOWNLOADER" = "curl" ]; then
