@@ -51,7 +51,8 @@ else
     fi
 fi
 
-# 2. Fetch update.json to resolve dynamic IPK URL (fallback to DEFAULT_IPK_URL)
+# 2. Fetch update.json to resolve version & dynamic IPK URL (fallback to DEFAULT_IPK_URL)
+REMOTE_VERSION="9.0"
 IPK_URL="$DEFAULT_IPK_URL"
 rm -f "$TMP_JSON"
 if [ "$DOWNLOADER" = "curl" ]; then
@@ -61,19 +62,38 @@ else
 fi
 
 if [ -s "$TMP_JSON" ]; then
+    PARSED_VER=""
     PARSED_URL=""
     if command -v python3 >/dev/null 2>&1; then
-        PARSED_URL=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d.get("ipk_url","").strip())' "$TMP_JSON" 2>/dev/null)
+        PARSED_VER=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(str(d.get("version","")).strip())' "$TMP_JSON" 2>/dev/null)
+        PARSED_URL=$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(str(d.get("ipk_url","")).strip())' "$TMP_JSON" 2>/dev/null)
     elif command -v python >/dev/null 2>&1; then
-        PARSED_URL=$(python -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d.get("ipk_url","").strip())' "$TMP_JSON" 2>/dev/null)
+        PARSED_VER=$(python -c 'import json,sys; d=json.load(open(sys.argv[1])); print(str(d.get("version","")).strip())' "$TMP_JSON" 2>/dev/null)
+        PARSED_URL=$(python -c 'import json,sys; d=json.load(open(sys.argv[1])); print(str(d.get("ipk_url","")).strip())' "$TMP_JSON" 2>/dev/null)
     else
+        PARSED_VER=$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$TMP_JSON" | head -n 1)
         PARSED_URL=$(sed -n 's/.*"ipk_url"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' "$TMP_JSON" | head -n 1)
     fi
+
+    if [ -n "$PARSED_VER" ]; then
+        REMOTE_VERSION="$PARSED_VER"
+        IPK_URL="https://raw.githubusercontent.com/popking159/aglare/main/${PACKAGE_NAME}_${REMOTE_VERSION}_all.ipk"
+    fi
     if [ -n "$PARSED_URL" ]; then
-        IPK_URL=$(echo "$PARSED_URL" | sed 's|https://github.com/|https://raw.githubusercontent.com/|g; s|/blob/|/|g')
+        NORM_URL=$(echo "$PARSED_URL" | sed 's|https://github.com/|https://raw.githubusercontent.com/|g; s|/blob/|/|g')
+        case "$NORM_URL" in
+            *"_${REMOTE_VERSION}_"*)
+                IPK_URL="$NORM_URL"
+                ;;
+            *)
+                [ -z "$PARSED_VER" ] && IPK_URL="$NORM_URL"
+                ;;
+        esac
     fi
 fi
 rm -f "$TMP_JSON"
+echo -e "${BLUE}--> Detected version: v${REMOTE_VERSION}${NC}"
+echo -e "${BLUE}--> IPK URL: ${IPK_URL}${NC}"
 
 # 3. Preserve user TMDB API key if present
 rm -f "$BACKUP_TMDB_KEY"
@@ -148,3 +168,4 @@ echo "========================================================================"
 echo ""
 
 exit 0
+
