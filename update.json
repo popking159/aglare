@@ -1,6 +1,6 @@
 {
-  "version": "9.0",
-  "ipk_url": "https://raw.githubusercontent.com/popking159/aglare/main/enigma2-plugin-skins-aglare_9.0_all.ipk",
+  "version": "9.0.1",
+  "ipk_url": "https://raw.githubusercontent.com/popking159/aglare/main/enigma2-plugin-skins-aglare_9.0.1_all.ipk",
   "script_url": "https://raw.githubusercontent.com/popking159/aglare/main/myinstaller.sh",
   "changelog": "- Unified Aglare v9.0 skin merging Aglare-FHD and Aglare-FHD-PLI for OpenATV, EGAMI, OpenBH, OpenViX, and OpenPLi\n- Full FHD (1920x1080) and WQHD (2560x1440) support across all images\n- On-install XML compilation, image logo cleanup, and on-demand WQHD asset generation\n- Added DAB+ radio support, AglareMenuList converter, updated ChannelSelection/Setup/Wizard screens, and WebUI integration"
 }
