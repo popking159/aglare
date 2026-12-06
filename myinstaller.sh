@@ -11,7 +11,7 @@ PACKAGE_NAME="enigma2-plugin-skins-aglare"
 SKIN_DIR="/usr/share/enigma2/Aglare"
 PLUGIN_DIR="/usr/lib/enigma2/python/Plugins/Extensions/Aglare"
 UPDATE_JSON_URL="https://raw.githubusercontent.com/popking159/aglare/main/update.json"
-DEFAULT_IPK_URL="https://raw.githubusercontent.com/popking159/aglare/main/enigma2-plugin-skins-aglare_9.0.1_all.ipk"
+DEFAULT_IPK_URL="https://raw.githubusercontent.com/popking159/aglare/main/enigma2-plugin-skins-aglare_9.1.0_all.ipk"
 
 TMP_DIR="/var/volatile/tmp"
 [ -d "$TMP_DIR" ] || TMP_DIR="/tmp"
